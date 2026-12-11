@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Cuaderno de sintaxis: entrenadores, catálogo y visualizador de autómatas para la gramática del compilador.">
+  <title>Cuaderno de sintaxis · Gramática del compilador</title>
+  <script>
+    /* Aplica el tema persistido antes de pintar para evitar el destello claro. */
+    (function () {
+      try {
+        var theme = localStorage.getItem("cfa-theme");
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="brand" href="#/inicio" aria-label="Cuaderno de sintaxis, ir al inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="3.5" y="3.5" width="25" height="25" rx="2"></rect>
+            <path d="M9 10h14M9 16h14M9 22h8"></path>
+            <circle cx="24.5" cy="22" r="2.5" fill="var(--surface)" stroke="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Cuaderno de sintaxis</span>
+          <span class="brand__sub">Autómatas, Lenguajes y Autómatas II</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="Navegación principal">
+        <a href="#/inicio" data-nav="inicio">Inicio</a>
+        <a href="#/java" data-nav="java">Java</a>
+        <a href="#/sintaxis" data-nav="sintaxis">Sintaxis</a>
+        <a href="#/automata" data-nav="automata">Autómatas</a>
+        <a href="#/catalogo" data-nav="catalogo">Catálogo</a>
+      </nav>
+
+      <div class="masthead__tools">
+        <span class="edition" aria-hidden="true">No. 01</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a tema oscuro" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="app" tabindex="-1">
+    <noscript>
+      <section class="panel empty-state">
+        <p class="eyebrow">JavaScript requerido</p>
+        <h1>Este cuaderno necesita JavaScript</h1>
+        <p>Activa JavaScript en el navegador para usar los entrenadores y el visualizador de autómatas.</p>
+      </section>
+    </noscript>
+  </main>
+
+  <footer class="colophon">
+    <div class="colophon__inner">
+      <p><span class="colophon__rule" aria-hidden="true"></span>Material de estudio · gramática de 21 reglas · 65 producciones</p>
+      <p class="colophon__meta">HTML, CSS y JavaScript sin dependencias de ejecución. Los archivos del compilador no se modifican.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/lexer.js" defer></script>
+  <script src="assets/js/parser.js" defer></script>
+  <script src="assets/js/validator.js" defer></script>
+  <script src="assets/js/automata.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
